@@ -13,7 +13,22 @@
   const sel = document.getElementById('t-type');
   if (type && sel) sel.value = type;
 
-  // 폼 전송: 취재 요청·기자단 지원 → 구글시트 + 메일 (src/apps-script.gs). 주소가 없으면 접수된 척하지 않고 안내만 표시
+  // 다음 기자단 설명회: 매월 마지막 토요일 오후 1시
+  const nextEl = document.querySelector('[data-next]');
+  if (nextEl) {
+    const last = (y, mo) => { const d = new Date(y, mo + 1, 0, 13); d.setDate(d.getDate() - (d.getDay() + 1) % 7); return d; };
+    const now = new Date();
+    let d = last(now.getFullYear(), now.getMonth());
+    if (d <= now) d = last(now.getFullYear(), now.getMonth() + 1);
+    const day = (d.getMonth() + 1) + '월 ' + d.getDate() + '일(토)';
+    nextEl.textContent = '다음 설명회 ' + day;
+    nextEl.hidden = false;
+    const w = document.querySelector('[data-way]');
+    w.value = '설명회 참석 ' + day;
+    w.textContent = '설명회 참석 (' + day + ' 오후 1시)';
+  }
+
+  // 폼 전송: 취재 요청·설명회 신청 → 구글시트 + 메일 (src/apps-script.gs). 주소가 없으면 접수된 척하지 않고 안내만 표시
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyXZlx5ioyG1XFxKnGWi0NUJnZjPwlM0VgKLadmF8Bfex803l2cFDv468IEMkazOE1h/exec';
   for (const f of document.querySelectorAll('form.form')) {
     const done = f.querySelector('.done');
