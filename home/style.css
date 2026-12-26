@@ -39,7 +39,7 @@ p{margin:14px 0 0}
 /* 상단바 */
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--dark) 94%,transparent);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid var(--dark-line)}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;color:#fff}
-.logo .mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:grid;place-items:center;font-size:15px;color:#fff}
+.logo .mark{display:block;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 .nav{display:flex;gap:4px;flex:1;flex-wrap:wrap;align-items:center}
 .nav a{text-decoration:none;font-size:14.5px;font-weight:600;color:#c9d3ea;padding:8px 11px;border-radius:8px}
 .nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.08);color:#fff}
@@ -165,7 +165,7 @@ a.stop:hover{transform:translateY(-3px);border-color:var(--accent-2)}
 /* 네이비 띠 위 버튼은 흰색 */
 .dark .btn:not(.line),.top .btn{background:#fff;border-color:#fff;color:#0f2350}
 .dark .btn:not(.line):hover,.top .btn:hover{background:#dfe7ff;border-color:#dfe7ff}
-.top .logo .mark{background:#fff;color:#0f2350}
+
 .card .btn{background:var(--accent);border-color:var(--accent);color:#fff}
 .card .btn:hover{background:#0f2350}
 
