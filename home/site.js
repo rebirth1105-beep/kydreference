@@ -16,7 +16,7 @@
   // 다음 기자단 설명회: 매월 마지막 토요일 오후 1시
   const nextEl = document.querySelector('[data-next]');
   if (nextEl) {
-    const last = (y, mo) => { const d = new Date(y, mo + 1, 0, 13); d.setDate(d.getDate() - (d.getDay() + 1) % 7); return d; };
+    const last = (y, mo) => { const d = new Date(y, mo + 1, 0, 13); d.setDate(d.getDate() - (d.getDay() + 1) % 7); if (d.getMonth() === 11 && d.getDate() === 25) d.setDate(18); return d; }; // 성탄절이면 한 주 앞당김
     const now = new Date();
     let d = last(now.getFullYear(), now.getMonth());
     if (d <= now) d = last(now.getFullYear(), now.getMonth() + 1);
